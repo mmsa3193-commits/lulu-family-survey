@@ -18,9 +18,13 @@
     const r = await soon(sample(`${window.LULU_SYSTEM}\n\nالمحادثة حتى الآن:\n${talk}\n\nاكتبي رد لولو التالي فقط، دون أي مقدمة.`, { cache: false }), 60000);
     return { text: r.truncated ? null : r.text.trim() || null };
   };
+  let open = false, tries = 0;
   window.LULU_BACKEND = {
     preview: true, config: async () => ({ trial: true, newVoice: false, smartChat: !!(await soon(use("sample"), 4000).catch(() => null)) }),
-    settings: async () => ({ school: "", teacher: "", principal: "" }), login: async () => ({}), logout: async () => ({}), chat,
+    settings: async () => ({ school: "", teacher: "", principal: "" }), chat,
+    // رمز المعاينة يأتي وقت البناء من PREVIEW_PIN ولا يُكتب هنا. البيانات خلفه توضيحية.
+    locked: () => !!window.LULU_PIN && !open, logout: async () => { open = false; },
+    login: async (p) => { if (tries >= 5) throw { code: "locked" }; if (p.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632) !== window.LULU_PIN) { tries++; throw { code: "wrong" }; } tries = 0; open = true; },
     submit: async (d) => { if (!rows.some((r) => r.id === d.id)) rows.push({ id: d.id, created_at: Date.now(), trial: 1, answers: d.answers, video_pct: Math.round(d.videoPct), used_plan: +d.usedPlan, used_chat: +d.usedChat }); return { saved: true }; },
     responses: async () => rows.slice(), remove: async (id) => { rows.splice(rows.findIndex((r) => r.id === id), 1); }, save: pageSave,
   };

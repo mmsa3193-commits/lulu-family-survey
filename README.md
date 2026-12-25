@@ -19,7 +19,7 @@ npm run dev                    # http://localhost:8787
 3. `npm run db:remote`
 4. من لوحة Cloudflare، في إعدادات الموقع: Settings ثم Variables and Secrets، أضيفوا كل قيمة من نوع Secret:
    - `SESSION_SECRET`: نص عشوائي من ٣٢ حرفًا على الأقل.
-   - `ADMIN_PASSWORD`: كلمة مرور الإدارة، ١٠ أحرف على الأقل (أو `ADMIN_PASSWORD_HASH` من `npm run password`).
+   - `ADMIN_PASSWORD`: رمز الإدارة، ٤ خانات على الأقل، ويُطلب بعد التحقق من حساب المالكة (أو `ADMIN_PASSWORD_HASH` من `npm run password`).
    - `ADMIN_EMAIL`: بريد المالكة، ويُقارن بالحساب المسجَّل.
    - `SCHOOL_NAME` و`TEACHER_NAME` و`PRINCIPAL_NAME`: تظهر في التقرير فقط، ولا تُكتب في الكود العام.
    ثم أنشئوا تطبيق Cloudflare Access (Self-hosted) للمسارين `/admin` و`/api/admin` يسمح ببريد المالكة وحده، وأضيفوا `ACCESS_TEAM_DOMAIN` (مثل `team.cloudflareaccess.com`) و`ACCESS_AUD`. تبقى اللوحة مغلقة حتى يكتمل ذلك.

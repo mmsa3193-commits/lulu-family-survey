@@ -2,7 +2,7 @@ import test from "node:test"; import assert from "node:assert/strict";
 import { configured, checkPassword, sessionCookie, isAdmin, owner } from "../src/auth.js";
 test("كلمة المرور من سرّ Cloudflare", async () => {
   const env = { SESSION_SECRET: "s".repeat(40), ADMIN_PASSWORD: "كلمة-مرور-طويلة" };
-  assert.ok(configured(env)); assert.ok(!configured({ ...env, ADMIN_PASSWORD: "1234" })); assert.ok(!configured({ SESSION_SECRET: env.SESSION_SECRET }));
+  assert.ok(configured(env)); assert.ok(!configured({ ...env, ADMIN_PASSWORD: "567" })); const pin = { ...env, ADMIN_PASSWORD: "5678" }; assert.ok(configured(pin)); assert.ok(await checkPassword(pin, "٥٦٧٨")); assert.ok(await checkPassword(pin, "5678")); assert.ok(!(await checkPassword(pin, "8765"))); assert.ok(!configured({ SESSION_SECRET: env.SESSION_SECRET }));
   assert.ok(await checkPassword(env, env.ADMIN_PASSWORD)); assert.ok(!(await checkPassword(env, "غيرها"))); assert.ok(!(await checkPassword(env, "")));
   const req = async (e) => new Request("https://x/", { headers: { cookie: (await sessionCookie(e, true)).split(";")[0] } });
   assert.ok(await isAdmin(env, await req(env))); assert.ok(!(await isAdmin({ ...env, ADMIN_PASSWORD: "كلمة-مرور-أخرى" }, await req(env))));

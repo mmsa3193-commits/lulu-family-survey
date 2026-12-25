@@ -180,10 +180,10 @@ $("ask").onsubmit = async (e) => {
 const gate = $("gate"), gmsg = $("gateMsg");
 async function openAdmin() { const m = await import("./admin.js"); $("site").hidden = true; $("admin").hidden = false; voice.stop(); movie.pause(); await m.mount($("admin"), () => { $("admin").hidden = true; $("admin").replaceChildren(); $("site").hidden = false; if (onAdmin) location.href = "/"; scrollTo(0, 0); }); scrollTo(0, 0); }
 const onAdmin = !backend.preview && location.pathname === "/admin"; // العنوان الذي يحميه Cloudflare Access
-$("openAdmin").onclick = async () => { if (backend.preview) return openAdmin(); if (!onAdmin) return (location.href = "/admin"); gmsg.textContent = ""; $("password").value = ""; gate.showModal(); };
+$("openAdmin").onclick = async () => { if (backend.preview && !backend.locked?.()) return openAdmin(); if (!backend.preview && !onAdmin) return (location.href = "/admin"); gmsg.textContent = ""; $("password").value = ""; gate.showModal(); };
 $("gateForm").onsubmit = async (e) => {
   e.preventDefault(); const p = $("password").value; $("password").value = ""; gmsg.textContent = "جارٍ التحقق…";
   try { await backend.login(p); gate.close(); await openAdmin(); }
-  catch (x) { gmsg.textContent = { wrong: "كلمة المرور غير صحيحة.", locked: "محاولات كثيرة. حاولوا بعد ١٥ دقيقة.", setup: "لم تُضبط إعدادات الإدارة في الخادم بعد.", identity: "سجّلوا الدخول بحساب المالكة أولًا، ثم حدّثوا الصفحة.", owner: "هذه الصفحة خاصة بحساب المالكة." }[x.code] || "تعذّر الاتصال. حاولوا مجددًا."; if (gate.open) $("password").focus(); }
+  catch (x) { gmsg.textContent = { wrong: "الرمز غير صحيح.", locked: "محاولات كثيرة. حاولوا بعد ١٥ دقيقة.", setup: "لم تُضبط إعدادات الإدارة في الخادم بعد.", identity: "سجّلوا الدخول بحساب المالكة أولًا، ثم حدّثوا الصفحة.", owner: "هذه الصفحة خاصة بحساب المالكة." }[x.code] || "تعذّر الاتصال. حاولوا مجددًا."; if (gate.open) $("password").focus(); }
 };
 if (onAdmin) $("openAdmin").click();

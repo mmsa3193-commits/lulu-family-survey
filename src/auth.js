@@ -16,13 +16,16 @@ async function hmac(secret, text) {
 }
 export const fingerprint = async (env, text) => (await hmac(env.SESSION_SECRET || "unset", text)).slice(0, 32);
 const hashed = (env) => /^pbkdf2:\d+:[0-9a-f]{32}:[0-9a-f]{64}$/.test(env.ADMIN_PASSWORD_HASH || "");
-// البديل عن البصمة: سرّ مشفّر باسم ADMIN_PASSWORD يُضاف من لوحة Cloudflare (١٠ أحرف على الأقل)
-export const configured = (env) => (hashed(env) || (env.ADMIN_PASSWORD || "").length >= 10) && (env.SESSION_SECRET || "").length >= 32;
+// البديل عن البصمة: سرّ مشفّر باسم ADMIN_PASSWORD يُضاف من لوحة Cloudflare.
+// يُقبل رمز من ٤ خانات لأن الخادم يتحقق من حساب المالكة قبله ويقيّد المحاولات. لا يُستخدم رمز قصير دون ذلك.
+export const configured = (env) => (hashed(env) || (env.ADMIN_PASSWORD || "").length >= 4) && (env.SESSION_SECRET || "").length >= 32;
 
+// ١٢ و12 سواء: تُوحَّد الأرقام العربية قبل المقارنة
+export const plain = (s) => s.normalize("NFKC").replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632);
 export async function checkPassword(env, password) {
-  if (!hashed(env)) return same(await hmac(env.SESSION_SECRET, password.normalize("NFKC")), await hmac(env.SESSION_SECRET, env.ADMIN_PASSWORD.normalize("NFKC")));
+  if (!hashed(env)) return same(await hmac(env.SESSION_SECRET, plain(password)), await hmac(env.SESSION_SECRET, plain(env.ADMIN_PASSWORD)));
   const [, iterations, salt, hash] = env.ADMIN_PASSWORD_HASH.split(":");
-  const k = await crypto.subtle.importKey("raw", enc.encode(password.normalize("NFKC")), "PBKDF2", false, ["deriveBits"]);
+  const k = await crypto.subtle.importKey("raw", enc.encode(plain(password)), "PBKDF2", false, ["deriveBits"]);
   return same(hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unhex(salt), iterations: +iterations }, k, 256)), hash);
 }
 // مفتاح التوقيع يشمل بصمة كلمة المرور، فتغييرها يُنهي الجلسات المفتوحة كلها.
