@@ -1,1 +1,24 @@
-{"name":"lulu-family-survey","type":"module","private":true,"scripts":{"build":"node build.js","start":"node build.js && node local.js","test":"node build.js && node test.js"}}
+{
+  "name": "lulu-family-survey",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "لولو: موقع تفاعلي للاستعداد للاختبارات وقياس أثر الشراكة الأسرية",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev --var LOCAL_OWNER:yes",
+    "start": "npm run dev",
+    "password": "node tools/hash-password.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:ui": "node test/ui.mjs",
+    "build:sites": "node tools/build-sites.mjs",
+    "preview": "node tools/build-preview.mjs",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لولو والاستعداد للاختبارات</title>
+<meta name="description" content="فيديو الاستعداد للاختبارات، واستبانة قصيرة للأسر، وخطط مذاكرة للغتي والرياضيات مع لولو.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3f3d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/lulu/star.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/BalooBhaijaan2-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#survey">انتقلوا إلى الاستبانة</a>
+<div id="site">
+<header class="top">
+  <a class="brand" href="#home">لولو</a>
+  <nav aria-label="أقسام الصفحة"><a href="#video">الفيديو</a><a href="#survey">الاستبانة</a><a href="#plan">الخطة</a></nav>
+  <button type="button" class="quiet" id="openAdmin">الإدارة</button>
+</header>
+
+<section class="hero" id="home">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="copy">
+      <h1>نستعد للاختبارات سوا</h1>
+      <p>شاهدوا الفيديو مع بنتكم، وخذوا خطة مذاكرة للغتي أو الرياضيات، وقولوا لنا وش لاحظتوا.</p>
+      <div class="cta">
+        <button type="button" class="btn gold" id="hearLulu">اسمعوا لولو</button>
+        <a class="btn glass" href="#video">شاهدوا الفيديو</a>
+      </div>
+    </div>
+    <div class="stage"><div id="heroLulu"></div><button type="button" id="heroOpen" aria-haspopup="dialog" aria-label="افتحوا بطاقة لولو"></button></div>
+  </div>
+  <p class="caption" id="caption" aria-live="off" hidden></p>
+  <i class="bar t"></i><i class="bar b"></i>
+</section>
+
+<section class="cinema" id="video">
+  <div class="wrap">
+    <h2>الفيديو: الاستعداد للاختبارات</h2>
+    <p>دقيقة و٤٦ ثانية. الأفضل أن تشاهدوه مع بنتكم في وقت هادئ.</p>
+    <div class="screen"><video id="movie" controls playsinline preload="metadata" poster="assets/video/poster.jpg" src="assets/video/exam.mp4" aria-label="فيديو الاستعداد للاختبارات"></video></div>
+    <p class="alt">إذا تعذّر التشغيل، <a href="assets/video/exam.mp4" target="_blank" rel="noopener">افتحوا الفيديو في نافذة أخرى</a>.</p>
+  </div>
+</section>
+
+<section class="survey" id="survey">
+  <div class="wrap narrow">
+    <h2>كيف كانت المراجعة مع بنتكم؟</h2>
+    <p>دقيقة من وقتكم تكفي. إجابة واحدة لكل أسرة، ودون أسماء.</p>
+    <p class="trial" id="trial" hidden>نسخة تجريبية: تُحفظ الردود للتجربة ولا تدخل في نتائج الأسر.</p>
+    <div class="card" id="quiz"></div>
+    <p>عندكم سؤال؟ <button type="button" class="link" id="askHere">اسألوا لولو</button></p>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="wrap">
+    <h2>خطة مذاكرة على قياس بنتكم</h2>
+    <p>للغتي والرياضيات فقط. اختاروا ما يناسبها، وتظهر الخطة يومًا بيوم.</p>
+    <form id="planForm" class="card"></form>
+    <div id="planOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p id="school"></p><p>لا نجمع أسماء ولا أرقامًا. نحفظ إجابات الاستبانة ونسبة مشاهدة الفيديو، وهل استُخدمت الخطة والمحادثة، ولا نحفظ نص المحادثة.</p></div>
+</footer>
+
+<button type="button" class="fab" id="openChat" aria-haspopup="dialog"><span class="fab-face"><span id="fabLulu"></span></span><span class="fab-t">اسألوا لولو</span></button>
+</div>
+
+<main id="admin" hidden></main>
+
+<dialog id="chat" aria-labelledby="chatT">
+  <div class="chat-head"><div class="face"><div id="chatLulu"></div></div>
+    <div><h2 id="chatT">اسألوا لولو</h2><button type="button" class="link" id="chatHear">اسمعوا لولو</button> <button type="button" class="link" id="sound" aria-pressed="true">صوت لولو مفعّل</button></div>
+    <button type="button" class="x" data-close aria-label="إغلاق المحادثة">×</button></div>
+  <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="المحادثة"></div>
+  <div class="chips" id="chips"></div>
+  <form id="ask"><label class="sr" for="askText">سؤالكم للولو</label><input id="askText" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="مثلًا: كيف أراجع معها الجمع؟"><button class="btn plum">أرسلوا</button></form>
+  <p class="fine" id="chatNote">نرجو ألا تكتبوا أسماء أو بيانات شخصية.</p>
+</dialog>
+
+<dialog id="gate" aria-labelledby="gateT">
+  <form id="gateForm"><h2 id="gateT">دخول الإدارة</h2>
+    <label for="password">الرمز السري</label><input id="password" type="password" autocomplete="current-password" required>
+    <p role="alert" id="gateMsg"></p>
+    <div class="row"><button class="btn plum">دخول</button><button type="button" class="btn line" data-close>إلغاء</button></div></form>
+</dialog>
+<noscript><p style="padding:2rem;text-align:center">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript>
+</body>
+</html>
