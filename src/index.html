@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@style.css@</style>
+<title>استبانة الأسرة</title>
+<dialog id="lockbox" style="border:none;border-radius:20px;color:#154f4b;width:min(92vw,360px)">
+<form id="gate">
+<h2>دخول الإدارة</h2>
+<label>كلمة المرور<input style="display:block;padding:10px;font-size:20px;width:100%;text-align:center;letter-spacing:6px" id="codebox" required type="password" inputmode="numeric" autocomplete="off" maxlength="4" minlength="4" autofocus>
+</label>
+<p role="alert" id="notice">
+</p>
+<button>دخول</button>
+<button type="button" class="back" onclick="this.closest('dialog').close()">إلغاء</button>
+</form>
+</dialog>
+<audio preload="none" id="talkAudio" src="/welcome.mp3">
+</audio>
+<main>
+<button style="float:left;font-size:14px;margin:0 8px 5px" onclick="admin()">الإدارة</button>
+<small style="display:block;text-align:right">نسخة تجريبية • تُحفظ الردود للتجربة فقط</small>
+<button id="mascot" aria-haspopup="dialog" aria-label="اسألوا لولو عن المراجعة" onclick="openLulu()">
+<img src="/lulu.jpg" alt="">
+<span>اسألوا لولو</span>
+</button>
+<dialog id="helpLulu" aria-label="لولو رفيقة المراجعة">
+<form method="dialog">
+<button aria-label="إغلاق" autofocus>إغلاق ×</button>
+</form>
+<div class="bot">
+<div class="hello">
+<img src="/lulu.jpg" alt="" width="80">
+<div>
+<h2>أهلًا، أنا لُولو!</h2>
+<small>رفيقتكم في المراجعة</small>
+<button type="button" id="playVoice">اسمعوا لولو</button>
+</div>
+</div>
+<p>
+<strong>الاختبارات في مادّتَي لغتي والرياضيات فقط.</strong>
+</p>
+<p id="talk">أرسلنا لكم فيديو الاستعداد للاختبارات عبر منصة مدرستي، وحطّيناه هنا عشان تشاهدونه مع بنتكم. أنتم أدرى فيها، وش لاحظتوا بعد المشاهدة؟ هل صارت أهدأ، أو تحمّست تراجع؟ حتى لو ما تغيّر شيء، يهمّنا نعرف. رأيكم يساعدنا نقيس أثر الفيديو ونختار طريقة مراجعة تناسب بناتنا. شكرًا لوقتكم!</p>
+<details open>
+<summary>💬 اسألوا لولو</summary>
+<small>أجيب عن أسئلة الفيديو والاستبانة والمذاكرة. لا تكتبوا أسماء أو بيانات شخصية.</small>
+<div class="chips">
+<button onclick="answerBot('الهدف')">ليش رأينا مهم؟</button>
+<button onclick="answerBot('تشغيل')">الفيديو ما يفتح</button>
+<button onclick="answerBot('تشتت')">بنتي تتشتت</button>
+<button onclick="answerBot('قلق')">تخاف من الاختبار</button>
+</div>
+<form id="askBot">
+<input maxlength="140" aria-label="سؤال للولو" placeholder="مثلاً، كيف أراجع معها لغتي؟" required>
+<button>اسألي</button>
+</form>
+<div id="luluReply" role="status">
+</div>
+</details>
+<details id="plans">
+<summary>🌱 خطة مذاكرة لغتي والرياضيات</summary>
+<label>المادة<select id="subject">
+<option>لغتي</option>
+<option>الرياضيات</option>
+</select>
+</label>
+<label>الوقت المتاح<select id="minutes">
+<option>١٠ دقائق</option>
+<option>١٥ دقيقة</option>
+<option>٣٠ دقيقة</option>
+</select>
+</label>
+<button onclick="makePlan()">اعرضي الخطة</button>
+<div id="planResult" role="status">
+</div>
+</details>
+</div>
+</dialog>
+<p style="clear:both">أرسلنا الفيديو عبر منصة مدرستي. رأيكم بعد المشاهدة يساعدنا في معرفة أثره على بناتنا.</p>
+<video controls playsinline preload="metadata" poster="data:image/jpeg;base64,@poster.jpg@" src="/exam-v1.mp4" aria-label="الاستعداد للاختبارات" style="width:100%;aspect-ratio:16/9;border-radius:16px;display:block;background:#fbf7eb">
+</video>
+<h1>كيف كانت المراجعة مع ابنتكم؟</h1>
+<p>نقدّر مشاركتكم بدقيقة واحدة لتحسين المراجعة المنزلية. تكفي إجابة واحدة لكل أسرة، دون أسماء.</p>
+<div style="text-align:center">
+<small>مدة الفيديو دقيقة و٤٦ ثانية</small>
+<br>
+<a style="background:none;color:#135650;text-decoration:underline;padding:3px;font-size:14px" href="/exam-v1.mp4" target="_blank" rel="noopener">إذا تعذّر التشغيل، افتحوا الفيديو في نافذة أخرى</a>
+</div>
+<article id="q" aria-live="polite">
+</article>
+<small>استبانة لولو للاستعداد للاختبارات<br>نسخة تطوير تجريبية</small>
+</main>
+<script>@survey.js@</script>
+</html>
