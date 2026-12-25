@@ -9,7 +9,7 @@ const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-requ
 async function run(name) {
   const mark = `اختبار ${name} ${Date.now() % 1e5}`;
   const say = (ok, t, x = "") => { if (!ok) bad++; console.log(`${ok ? "✔" : "✖"} ${name}: ${t} ${ok ? "" : x}`); };
-  const ctx = await b.newContext({ ...all[name], acceptDownloads: true }), p = await ctx.newPage(); p.setDefaultTimeout(9000);
+  const ctx = await b.newContext({ ...all[name], acceptDownloads: true, extraHTTPHeaders: JSON.parse(process.env.HEADERS || "{}") }), p = await ctx.newPage(); p.setDefaultTimeout(9000);
   const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text() + " " + m.location().url));
   const shot = (n) => p.screenshot({ path: `${OUT}/${name}-${n}.png` });
   const wide = async (n) => { const [a, c] = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); say(a <= c, "لا تجاوز أفقي: " + n, `${a}>${c}`); };

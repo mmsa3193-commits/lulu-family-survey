@@ -27,7 +27,8 @@ async function body(request) {
   try { return JSON.parse(t); } catch { return null; }
 }
 
-async function api(request, env, url) {
+export async function handle(request, env, who = owner) {
+  const url = new URL(request.url);
   const route = `${request.method} ${url.pathname}`;
   // الطلبات المغيِّرة للبيانات تُقبل من الموقع نفسه فقط
   if (request.method !== "GET" && request.headers.get("origin") !== url.origin) return json({ error: "origin" }, 403);
@@ -37,7 +38,7 @@ async function api(request, env, url) {
   if (route === "POST /api/responses") {
     const b = await body(request), answers = validateAnswers(b?.answers);
     if (!answers || !UUID.test(b.id || "")) return json({ error: "invalid" }, 400);
-    if (!(await allow(env, request, "submit", 40, 3600))) return json({ error: "busy" }, 429);
+    if (!(await allow(env, request, "submit", 400, 3600))) return json({ error: "busy" }, 429);
     const video = Number.isFinite(b.videoPct) ? Math.max(0, Math.min(100, Math.round(b.videoPct))) : null;
     await env.DB.prepare("INSERT INTO feedback (id, trial, answers, video_pct, used_plan, used_chat) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING")
       .bind(b.id, env.TRIAL_MODE !== "0" ? 1 : 0, JSON.stringify(pack(answers)), video, b.usedPlan ? 1 : 0, b.usedChat ? 1 : 0).run();
@@ -54,8 +55,8 @@ async function api(request, env, url) {
 
   // الإدارة: هوية المالكة أولًا، ثم كلمة المرور
   if (url.pathname.startsWith("/api/admin/")) {
-    const who = await owner(env, request);
-    if (who !== "ok") return json({ error: who }, { setup: 503, identity: 401, owner: 403 }[who]);
+    const is = await who(env, request);
+    if (is !== "ok") return json({ error: is }, { setup: 503, identity: 401, owner: 403 }[is]);
   }
   if (route === "POST /api/admin/login") {
     if (!configured(env)) return json({ error: "setup" }, 503);
@@ -88,7 +89,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/admin") return env.ASSETS.fetch(new Request(new URL("/", url), request));
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    try { return await api(request, env, url); }
+    try { return await handle(request, env); }
     catch (e) { console.error(url.pathname, e?.message); return json({ error: "server" }, 500); }
   },
 };

@@ -10,6 +10,7 @@
     "password": "node tools/hash-password.mjs",
     "test": "node --test test/*.test.mjs",
     "test:ui": "node test/ui.mjs",
+    "build:sites": "node tools/build-sites.mjs",
     "preview": "node tools/build-preview.mjs",
     "db:remote": "wrangler d1 migrations apply DB --remote",
     "deploy": "wrangler deploy"
