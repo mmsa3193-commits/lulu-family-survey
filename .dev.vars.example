@@ -1,0 +1,6 @@
+# انسخوا الملف إلى .dev.vars للتشغيل المحلي. لا يُرفع .dev.vars إلى GitHub.
+# أنشئوا القيمتين الأوليين بالأمر: npm run password
+ADMIN_PASSWORD_HASH=
+SESSION_SECRET=
+# اختياري: يفعّل محادثة لولو الذكية. دونه تعمل الردود الجاهزة.
+ANTHROPIC_API_KEY=

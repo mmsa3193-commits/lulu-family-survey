@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lulu-family-survey",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    // عند النشر: npx wrangler d1 create lulu-family-survey ثم ضعوا المعرّف هنا
+    { "binding": "DB", "database_name": "lulu-family-survey", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "drizzle" }
+  ],
+  // "1" = تُحفظ الردود على أنها تجريبية. غيّروها إلى "0" عند الإطلاق للأسر.
+  "vars": { "TRIAL_MODE": "1", "NEW_VOICE": "0", "CLAUDE_MODEL": "claude-opus-5-6" }
+  // "NEW_VOICE": "1" يفعّل الصوت الجديد بعد اعتماد المالكة. "0" يبقي التسجيل الأصلي.
+  // لا تُكتب هنا، بل من إعدادات الخادم: ADMIN_EMAIL و ACCESS_TEAM_DOMAIN و ACCESS_AUD و ADMIN_PASSWORD و SESSION_SECRET
+  // و SCHOOL_NAME و TEACHER_NAME و PRINCIPAL_NAME، واختياريًا ANTHROPIC_API_KEY
+}
